@@ -11,11 +11,11 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = "postgresql://postgres:mynameisdias12@localhost:5432/morning?schema=public"
+  url      =  env("DATABASE_URL")
 }
 
 model User {
-  id        Int      @id  @default(autoincrement())
+  id        Int    @id  @default(autoincrement())
   email     String   @unique
   password  String
   name      String?
